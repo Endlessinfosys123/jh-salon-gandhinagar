@@ -1,0 +1,16 @@
+# heavy source media, backups and raw brand crops stay local
+production/*
+!production/build_pages.py
+!production/build_frames.py
+!production/grade.py
+!production/FILM.md
+!production/brand/
+production/brand/*
+!production/brand/BRAND.md
+# build output (deployed to the gh-pages branch)
+dist/
+# local tooling
+.claude/
+*.pyc
+__pycache__/
+.env

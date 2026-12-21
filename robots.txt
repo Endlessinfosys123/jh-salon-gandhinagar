@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /production/
+
+Sitemap: https://{{DOMAIN}}/sitemap.xml
