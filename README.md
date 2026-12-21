@@ -67,12 +67,24 @@ official vector files from the franchise.
 
 ## Deploy
 
-1. Set `"domain"` in `site.config.js`, then run `python tools/set_domain.py https://www.your-domain.in`.
-   This writes the canonical tags, absolute Open Graph URLs, `sitemap.xml` and `robots.txt`.
-2. **GitHub Pages preview:** push this folder (minus `production/`) to a repo, then Settings → Pages →
-   deploy from branch `main` / root. Paths are root-relative, so use a custom domain or a `username.github.io` repo
-   (a project sub-path like `/repo-name/` would break them).
-3. **Client domain:** any static host works (GitHub Pages with a custom domain, Netlify, Cloudflare Pages).
+**Live preview:** https://endlessinfosys123.github.io/jh-salon-gandhinagar/ (GitHub Pages, `noindex`, placeholders visible).
+Repo: https://github.com/Endlessinfosys123/jh-salon-gandhinagar. `main` holds the source and `gh-pages` holds the built preview.
+
+**Update the preview** after any change (run these from Git Bash in this folder):
+
+```bash
+python tools/build_dist.py jh-salon-gandhinagar --preview
+cd dist && git init -q -b gh-pages && git add -A && git commit -qm deploy \
+  && git push -f https://github.com/Endlessinfosys123/jh-salon-gandhinagar.git gh-pages && rm -rf .git && cd ..
+```
+
+GitHub caches pages for about 10 minutes, so add `?fresh=1` to the URL to see changes sooner.
+
+**Final launch on the client's domain:**
+1. Set `"domain"` in `site.config.js`, then run `python tools/set_domain.py https://www.your-domain.in`
+   (this writes the canonical tags, absolute Open Graph URLs, `sitemap.xml` and `robots.txt`).
+2. Build for the domain root, **without** `--preview`, so the site is indexable: `python tools/build_dist.py`
+3. Deploy `dist/` to the host: GitHub Pages with a custom domain (add a `CNAME` file containing the domain), Netlify or Cloudflare Pages.
    Point DNS at the host and turn on HTTPS.
 4. Submit `sitemap.xml` in Google Search Console, and add the site link to the Google Business Profile.
 
