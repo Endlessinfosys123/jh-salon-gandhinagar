@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "jh-salon", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "4190", "--bind", "127.0.0.1"], "port": 4190 }
+  ]
+}
